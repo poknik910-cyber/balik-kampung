@@ -2796,7 +2796,9 @@ const KAMs=[[0,0],[0,1],[1,0],[4,0],[2,0],[3,0],[5,0],[6,0],[7,0],[8,0],[9,0]],K
 let kT=0,kY=0;const kamSet=(i,k)=>{const n=((i%KAMs.length)+KAMs.length)%KAMs.length;[camI,kT]=KAMs[n];kY=0;orbX=orbY=0;FK.a=null;KB.on=0;KB.f=1;kbUI();cam.fov=fov0;cam.updateProjectionMatrix();if(k){if(DB_.on)S.kbb=n;else S.kam=n}if(k)say(KAMn[me.mtr?1:0][n],n<2&&!S.kmT?'Seret skrin ke atas atau bawah untuk ubah tinggi':'');if(k&&n===1)S.kmT=1;save()},kamKini=()=>Math.max(0,KAMs.findIndex(q=>q[0]===camI&&q[1]===(camI===0?kT:0)));
 let trT=0,trMx=0,trHit=0,gear=1,rpm=900,orbX=0,orbY=0,orbT=9,gpA={};
 const press=(k,on)=>{K[k]=on;if(on&&(k==='B'||k==='L'||k==='R'))idleT=0};
-let kataAkhir='';const say=(a,b)=>{if(RN.q)return;kataAkhir=a+'|'+(b||'');$('kb').textContent=a;$('kt').textContent=b;$('kata').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('kata').classList.remove('on'),4800)};
+let kataAkhir='';const say=(a,b)=>{if(RN.q)return;kataAkhir=a+'|'+(b||'');
+ // 30 Dis: tiada notis semasa memandu (atas permintaan Tuan Nik); hanya arahan kerja yang dipilih dan ketibaan
+ if(mode==='drive'&&!/^(Selamat sampai|Permintaan:|Kutipan:)| (dah naik|dimuatkan)$/.test(a))return;$('kb').textContent=a;$('kt').textContent=b;$('kata').classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>$('kata').classList.remove('on'),4800)};
 // ---------- bunyi ----------
 let ac,eng,ef,eg,wg,mus=false,mt=0,mi=0,mg;
 const audio=()=>{if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<q.length;i++){l=l*.94+(Math.random()*2-1)*.06;q[i]=l*4}const n=ac.createBufferSource();n.buffer=b;n.loop=true;wg=ac.createGain();wg.gain.value=0;n.connect(wg).connect(ac.destination);n.start();mg=ac.createGain();mg.gain.value=.16;mg.connect(ac.destination)}catch(e){ac=null}};
