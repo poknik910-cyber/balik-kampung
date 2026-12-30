@@ -5235,7 +5235,7 @@ const tfLangkah=dt=>{if(DB_.on)return;tfT+=dt;tfU-=dt;if(tfU<=0){tfU=.14;tfAtur(
     if(JN.length)for(const J of JN){const q=(J-a.s)*g-9.5-a.L/2;if(q>-1.5&&q<60&&sigP(J)!=='g')v0=Math.min(v0,Math.sqrt(Math.max(0,6*(q-.8))))}
     const x=a.v/Math.max(.35,v0);let ac=1.5*(1-x*x*x*x);if(G<200){const s_=2.1+Math.max(0,a.v*1.0+a.v*(a.v-u)/3.6),q=s_/Math.max(.25,G);ac-=1.5*q*q}ac=cl(ac,-7.5,1.6);a.v=Math.max(0,a.v+ac*e);if(G<.5)a.v=Math.min(a.v,u*.8);a.b=ac<-.45||a.v<.5?1:0}
    a.s+=a.v*dt*g}
-  for(const j of D.P){const t=TR[j],a=t.ag;if(!a||t.kr)continue;t.s=a.s;t.d=a.d;t.da=a.da;t.lane=a.lane;t.w=a.v;t.v=a.b?a.v+3:a.v;t.xl=a.xl;t.lp=a.lp}}};
+  for(const j of D.P){const t=TR[j],a=t.ag;if(!a||t.kr)continue;t.dir=g;t.s=a.s;t.d=a.d;t.da=a.da;t.lane=a.lane;t.w=a.v;t.v=a.b?a.v+3:a.v;t.xl=a.xl;t.lp=a.lp}}};
 // lukis kenderaan jauh: satu panggilan setiap jenis, dua tahap butiran, dan lampu
 const TFM={g:null,m:new Map(),o:new T3.Object3D(),p:null};TFM.o.rotation.order='YXZ';
 const tfLukis=F0=>{const on=!DB_.on&&(ARUS[1].on||ARUS[-1].on);if(!on){if(TFM.g)TFM.g.visible=false;jhMula();return}jhMula();if(!TFM.g){TFM.g=new T3.Group();sc.add(TFM.g);const N=700,g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('color',new T3.BufferAttribute(new Float32Array(N*3),3));TFM.p=new T3.Points(g,new T3.PointsMaterial({size:.95,map:silau(255,255,255),vertexColors:true,blending:T3.AdditiveBlending,transparent:true,depthWrite:false,fog:false,toneMapped:false}));TFM.p.frustumCulled=false;TFM.p.renderOrder=3;TFM.g.add(TFM.p);const b=new T3.InstancedMesh(new T3.PlaneGeometry(1,1).rotateX(-Math.PI/2),mSh,340);b.frustumCulled=false;b.renderOrder=1;TFM.b=b;TFM.g.add(b)}
