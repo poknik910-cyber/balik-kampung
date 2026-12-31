@@ -2,6 +2,6 @@
 
 Game memandu lebuh raya Malaysia dalam browser. Buka dalam Chrome, tak perlu pasang.
 
-Versi: 31 Dis (130)
+Versi: 31 Dis (131)
 
 © poknik910
